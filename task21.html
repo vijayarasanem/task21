@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Array Methods Simple</title>
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+            margin: auto;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            background: #4a90e2;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #357abd;
+        }
+
+        #output {
+            margin-top: 15px;
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Array Methods</h2>
+
+        <button onclick="run()">Run</button>
+
+        <div id="output"></div>
+    </div>
+
+    <!-- Internal JS -->
+    <script>
+        function run() {
+            let arr = [5, 12, 8, 20, 3];
+            let result = "";
+
+            result += "Original Array: " + arr + "<br><br>";
+
+            // map
+            let doubled = arr.map(n => n * 2);
+            result += "Map (Double): " + doubled + "<br>";
+
+            // filter
+            let even = arr.filter(n => n % 2 === 0);
+            result += "Filter (Even): " + even + "<br>";
+
+            // reduce
+            let sum = arr.reduce((t, n) => t + n, 0);
+            result += "Reduce (Sum): " + sum + "<br>";
+
+            // find
+            let greater = arr.find(n => n > 10);
+            result += "First > 10: " + greater + "<br>";
+
+            // includes
+            let check = arr.includes(8);
+            result += "Includes 8: " + check + "<br>";
+
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>
